@@ -24,22 +24,29 @@ export async function saveCompany(_: Result, form: FormData): Promise<Result> {
   return { ok: "Saved" };
 }
 
-/** Gives the vendor a login: new emails get an invite, existing logins get a reset link. */
+/** Gives the vendor a login: new emails get an invite, existing logins get a reset link.
+ *  The vendor is linked to the login first, so a failed email never leaves them unlinked. */
 async function sendLogin(vendorId: string, email: string): Promise<Result> {
   const admin = createAdminClient();
-  const { data, error } = await admin.auth.admin.inviteUserByEmail(email);
-  let userId = data?.user?.id;
-  if (error) {
-    // Already has a login: find it and send a "choose a new password" email instead.
-    const { data: list } = await admin.auth.admin.listUsers({ perPage: 1000 });
-    userId = list?.users.find((u) => u.email?.toLowerCase() === email.toLowerCase())?.id;
-    if (!userId) return { error: `Couldn't send the email: ${error.message}` };
-    const supabase = await createClient();
-    const { error: e2 } = await supabase.auth.resetPasswordForEmail(email);
-    if (e2) return { error: `Couldn't send the email: ${e2.message}` };
+  const { data: list } = await admin.auth.admin.listUsers({ perPage: 1000 });
+  const existing = list?.users.find((u) => u.email?.toLowerCase() === email.toLowerCase());
+  let userId = existing?.id;
+  let mailError: string | undefined;
+  if (!existing) {
+    const { data, error } = await admin.auth.admin.inviteUserByEmail(email);
+    userId = data?.user?.id;
+    if (error) mailError = error.message;
   }
-  const { error: e3 } = await admin.from("vendors").update({ user_id: userId }).eq("id", vendorId);
-  if (e3) return { error: e3.message };
+  if (userId) {
+    const { error } = await admin.from("vendors").update({ user_id: userId }).eq("id", vendorId);
+    if (error) return { error: error.message };
+  }
+  if (existing) {
+    const supabase = await createClient();
+    const { error } = await supabase.auth.resetPasswordForEmail(email);
+    if (error) mailError = error.message;
+  }
+  if (mailError) return { error: `the login email couldn't be sent (${mailError}).` };
   return { ok: `Login email sent to ${email}` };
 }
 
@@ -63,5 +70,5 @@ export async function resendLogin(_: Result, form: FormData): Promise<Result> {
   if (!v) return { error: "Vendor not found" };
   const r = await sendLogin(v.id, v.email);
   revalidatePath("/settings");
-  return r;
+  return r?.error ? { error: r.error.charAt(0).toUpperCase() + r.error.slice(1) } : r;
 }
