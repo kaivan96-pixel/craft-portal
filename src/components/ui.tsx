@@ -22,8 +22,9 @@ export function Page({ title, action, children, back }: { title: string; action?
   );
 }
 
-export function Card({ children, className }: { children: ReactNode; className?: string }) {
-  return <section className={cx("rounded-2xl border border-line bg-white p-5 sm:p-6", className)}>{children}</section>;
+/** A white panel. `flush` drops the inner padding for edge-to-edge lists. */
+export function Card({ children, className, flush }: { children: ReactNode; className?: string; flush?: boolean }) {
+  return <section className={cx("overflow-hidden rounded-2xl border border-line bg-white", !flush && "p-5 sm:p-6", className)}>{children}</section>;
 }
 
 export function CardTitle({ children, right }: { children: ReactNode; right?: ReactNode }) {

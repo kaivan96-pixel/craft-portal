@@ -4,6 +4,7 @@ import { Badge, Button, Card, CardTitle, Empty, LinkButton, Notice, Page, PO_STA
 import { PoLines } from "@/components/PoLines";
 import { DocumentList, type Doc } from "@/components/DocumentList";
 import { day, dayTime, inr, todayIST } from "@/lib/format";
+import { PAYMENT_DAYS, addDays } from "@/lib/due";
 import { cancelPo, setReceived, uncancelPo } from "../actions";
 
 const SOURCE = { created_in_app: "Created here", signed_po: "Signed PO upload", whatsapp_approval: "WhatsApp approval" };
@@ -54,7 +55,7 @@ export default async function PoDetail({ params }: { params: Promise<{ id: strin
         <form action={setReceived.bind(null, id)} className="flex flex-wrap items-center gap-3">
           {po.delivery_date ? (
             <>
-              <span className="text-sm">Received on <b>{day(po.delivery_date)}</b>. Change:</span>
+              <span className="text-sm">Received on <b>{day(po.delivery_date)}</b> · payment due <b>{day(addDays(po.delivery_date, PAYMENT_DAYS))}</b>. Change:</span>
               <input type="date" name="delivery_date" defaultValue={po.delivery_date} className={inputClass.replace("w-full", "w-44")} />
               <Button kind="secondary">Save date</Button>
             </>

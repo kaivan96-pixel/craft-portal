@@ -22,7 +22,7 @@ export default async function PoList({ searchParams }: { searchParams: Promise<{
   return (
     <Page title="Purchase orders" action={<LinkButton href="/pos/new">Add PO</LinkButton>}>
       <CompanyFilter companies={companies ?? []} current={company} basePath="/pos" />
-      <Card className="p-0 sm:p-0">
+      <Card flush>
         {pos.length === 0 ? <Empty>No purchase orders yet.</Empty> : (
           <ul className="divide-y divide-line">
             {pos.map((p) => {
