@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { Badge, Card, CardTitle, Page } from "@/components/ui";
-import { AddVendorForm, CompanyForm, ResendLoginButton } from "./forms";
+import { AddVendorForm, CompanyForm, VendorLinkButton } from "./forms";
 
 export default async function Settings() {
   const supabase = await createClient();
@@ -21,7 +21,9 @@ export default async function Settings() {
               </div>
               <div className="flex items-center gap-2">
                 {v.user_id ? <Badge tone="green">Has login</Badge> : <Badge>No login yet</Badge>}
-                <ResendLoginButton id={v.id} label={v.user_id ? "Send password reset" : "Email login"} />
+              </div>
+              <div className="flex w-full justify-end">
+                <VendorLinkButton id={v.id} label={v.user_id ? "Password reset link" : "Invite link"} />
               </div>
             </li>
           ))}

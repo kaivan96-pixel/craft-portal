@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { Badge, Button, Card, CardTitle, Empty, Notice, Page, PO_STATUS, inputClass } from "@/components/ui";
+import { Badge, Button, Card, CardTitle, Empty, LinkButton, Notice, Page, PO_STATUS, inputClass } from "@/components/ui";
 import { PoLines } from "@/components/PoLines";
 import { DocumentList, type Doc } from "@/components/DocumentList";
 import { day, dayTime, inr, todayIST } from "@/lib/format";
@@ -32,7 +32,7 @@ export default async function PoDetail({ params }: { params: Promise<{ id: strin
   const cancelled = !!po.cancelled_at;
 
   return (
-    <Page title={po.po_number} back={{ href: "/pos", label: "Purchase orders" }} action={<Badge tone={s.tone}>{s.label}</Badge>}>
+    <Page title={po.po_number} back={{ href: "/pos", label: "Purchase orders" }} action={<div className="flex items-center gap-2"><Badge tone={s.tone}>{s.label}</Badge><LinkButton kind="secondary" href={`/pos/${id}/print`}>Download PO</LinkButton></div>}>
       {cancelled && <Notice tone="red">Cancelled on {dayTime(po.cancelled_at)}. The vendor can no longer upload against it.</Notice>}
 
       <Card>
