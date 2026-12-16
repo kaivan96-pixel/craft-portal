@@ -36,7 +36,7 @@ export function CardTitle({ children, right }: { children: ReactNode; right?: Re
 }
 
 const btn = {
-  primary: "bg-accent text-white hover:bg-[#2952b8] disabled:bg-[#9db3e6]",
+  primary: "bg-accent text-white hover:bg-[#173868] disabled:bg-[#8fa3c2]",
   secondary: "border border-line bg-white text-ink hover:bg-page disabled:text-muted",
   quiet: "text-muted hover:text-ink hover:bg-page",
   danger: "border border-line bg-white text-[#b42318] hover:bg-[#fef3f2]",

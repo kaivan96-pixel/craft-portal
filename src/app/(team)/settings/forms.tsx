@@ -13,7 +13,7 @@ function LinkBox({ link, email }: { link: string; email: string }) {
   const [copied, setCopied] = useState(false);
   const site = link.split("/auth/")[0];
   const message =
-    `Hello, here is your login for the Craft Enterprises vendor portal.\n\n` +
+    `Hello, here is your login for the Craft Vendor Portal.\n\n` +
     `1. Open this link to choose your password (works once, within 24 hours):\n${link}\n\n` +
     `2. After that, sign in any time at ${site} with ${email} and your password.`;
   return (

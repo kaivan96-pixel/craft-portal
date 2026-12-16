@@ -1,6 +1,8 @@
 import { Card } from "@/components/ui";
 import { PoLines } from "@/components/PoLines";
+import Image from "next/image";
 import { day } from "@/lib/format";
+import { companyLogo } from "@/lib/brand";
 
 export type PoDoc = {
   po_number: string; po_date: string; amount: number;
@@ -11,13 +13,16 @@ export type PoDoc = {
 
 /** The PO as a document on the billing company's letterhead. Same for team and vendor. */
 export function PoDocument({ po }: { po: PoDoc }) {
+  const logo = companyLogo(po.company.name);
   return (
     <Card>
-      <div className="mb-6 border-b border-line pb-5">
+      <div className="mb-6 border-b-2 border-accent pb-5">
+        <Image src={logo.src} alt={po.company.name} width={logo.w} height={logo.h}
+          className={logo.h / logo.w > 0.3 ? "mb-3 h-16 w-auto rounded" : logo.h / logo.w > 0.1 ? "mb-3 h-12 w-auto" : "mb-3 h-6 w-auto"} />
         <div className="text-lg font-semibold">{po.company.name}</div>
         {po.company.address && <div className="whitespace-pre-line text-sm text-muted">{po.company.address}</div>}
         {po.company.gstin && <div className="text-sm text-muted">GSTIN {po.company.gstin}</div>}
-        <div className="mt-4 text-sm font-semibold tracking-wide">PURCHASE ORDER</div>
+        <div className="mt-4 text-sm font-semibold tracking-widest text-accent">PURCHASE ORDER</div>
       </div>
       <dl className="mb-6 grid gap-4 text-sm sm:grid-cols-3">
         <div><dt className="text-xs text-muted">To</dt><dd>{po.vendor.name}{po.vendor.gstin && <div className="text-muted">GSTIN {po.vendor.gstin}</div>}</dd></div>

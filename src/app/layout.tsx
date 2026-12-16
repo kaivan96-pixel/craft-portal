@@ -5,7 +5,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "Craft Enterprises · Vendor portal",
+  title: "Craft Vendor Portal",
   description: "Purchase orders, invoices and payments",
   robots: { index: false, follow: false },
 };
