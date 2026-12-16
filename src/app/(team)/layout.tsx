@@ -5,7 +5,7 @@ export default async function TeamLayout({ children }: { children: React.ReactNo
   const me = await requireTeam();
   return (
     <>
-      <TopBar who={me.email} links={[{ href: "/pos", label: "Purchase orders" }, { href: "/settings", label: "Settings" }]} />
+      <TopBar who={me.email} role="Craft team" links={[{ href: "/pos", label: "Purchase orders" }, { href: "/settings", label: "Settings" }]} />
       {children}
     </>
   );
